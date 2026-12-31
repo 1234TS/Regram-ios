@@ -4630,7 +4630,10 @@ public class ChatListItemNode: ItemListRevealOptionsItemNode {
                         
             // A side-list row centers its title and preview between the paddings.
             let sideListContentOffset: CGFloat = (item.isSideListCompactPeerRow || (item.interaction.isSideListMode && item.interaction.isInlineMode)) ? 4.0 : 0.0
-            let rawContentRect = CGRect(origin: CGPoint(x: 2.0, y: layoutOffset + floor(item.presentationData.fontSize.itemListBaseFontSize * 8.0 / 17.0) + sideListContentOffset), size: CGSize(width: rawContentWidth, height: itemHeight - 12.0 - 9.0))
+            // MARK: Regram — fixed three-line rows reserve height below the
+            // text, so shift the text block down to center it in the row.
+            let rgFixedRowCenterOffset: CGFloat = (rgFixedThreeLineRow && RGCompactMessagePreviewLayout.fixedPreviewBlockHeight(bodyLineHeight: textFont.lineHeight, compactChatList: rgCompactChatList) != nil) ? floorToScreenPixels(4.0 * item.presentationData.fontSize.itemListBaseFontSize / 17.0) : 0.0
+            let rawContentRect = CGRect(origin: CGPoint(x: 2.0, y: layoutOffset + floor(item.presentationData.fontSize.itemListBaseFontSize * 8.0 / 17.0) + sideListContentOffset + rgFixedRowCenterOffset), size: CGSize(width: rawContentWidth, height: itemHeight - 12.0 - 9.0))
             
             let insets = ChatListItemNode.insets(first: first, last: last, firstWithHeader: firstWithHeader)
             var heightOffset: CGFloat = 0.0
