@@ -49,7 +49,7 @@ filegroup(
     srcs = glob([
         "Sounds/**/*",
         "Resources/**/*",
-    ], exclude = ["Sounds/**/.*", "Resources/**/.*"]) + ["//Reza/RGUpdateSigner:Licenses"], # MARK: Regram
+    ], exclude = ["Sounds/**/.*", "Resources/**/.*"]),
     visibility = ["//visibility:public"],
 )
 
