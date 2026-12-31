@@ -4341,8 +4341,15 @@ public class ChatListItemNode: ItemListRevealOptionsItemNode {
             }
             
             let textLineSpacing: CGFloat = min(0.2, item.presentationData.fontSize.itemListBaseFontSize * 0.2 / 17.0)
-            // MARK: Regram
-            let rgChatListMaxLines = RGCompactMessagePreviewLayout.maximumMessageLines()
+            // MARK: Regram — a sender/topic row counts toward the two preview
+            // rows, leaving one body line; normal rows reserve a fixed
+            // three-line height, side-list and custom rows keep their own.
+            let rgChatListMaxLines = RGCompactMessagePreviewLayout.maximumMessageLines(hasAuthorLine: !authorLayout.height.isZero)
+            var rgIsCustomMessageListRow = false
+            if case let .peer(peerData) = item.content, let customMessageListData = peerData.customMessageListData, customMessageListData.commandPrefix != nil {
+                rgIsCustomMessageListRow = true
+            }
+            let rgFixedThreeLineRow = !rgIsCustomMessageListRow && !item.isSideListCompactPeerRow && !(item.interaction.isSideListMode && item.interaction.isInlineMode)
             let tintedText = TextNodeTint.white(textAttributedString, enabled: item.tintsText)
             let textArguments = TextNodeLayoutArguments(
                 attributedString: tintedText.text,
@@ -4616,8 +4623,10 @@ public class ChatListItemNode: ItemListRevealOptionsItemNode {
             }
             // MARK: Regram
             itemHeight = itemHeight / (rgCompactChatList ? 1.5 : 1.0)
-            // MARK: Regram — preserve the chosen body lines, including author/topic/tag rows.
-            itemHeight = max(itemHeight, RGCompactMessagePreviewLayout.minimumRowHeight(titleHeight: titleLayout.size.height, authorHeight: authorLayout.height, bodyHeight: textLayout.size.height, sizeFactor: item.presentationData.fontSize.itemListBaseFontSize / 17.0, compactMessagePreview: rgCompactMessagePreview, compactChatList: rgCompactChatList, hasTags: !itemTags.isEmpty))
+            // MARK: Regram — preserve the chosen preview rows, including
+            // author/topic/tag rows; two-line mode reserves a fixed
+            // three-line row height even for short previews.
+            itemHeight = max(itemHeight, RGCompactMessagePreviewLayout.minimumRowHeight(titleHeight: titleLayout.size.height, authorHeight: authorLayout.height, bodyHeight: textLayout.size.height, bodyLineHeight: textFont.lineHeight, sizeFactor: item.presentationData.fontSize.itemListBaseFontSize / 17.0, compactMessagePreview: rgCompactMessagePreview, compactChatList: rgCompactChatList, hasTags: !itemTags.isEmpty, fixedThreeLineRow: rgFixedThreeLineRow))
                         
             // A side-list row centers its title and preview between the paddings.
             let sideListContentOffset: CGFloat = (item.isSideListCompactPeerRow || (item.interaction.isSideListMode && item.interaction.isInlineMode)) ? 4.0 : 0.0
@@ -5633,7 +5642,11 @@ public class ChatListItemNode: ItemListRevealOptionsItemNode {
                         let rgCompactMessagePreviewTagListOffset = max(0.0, RGCompactMessagePreviewLayout.textBlockOffset(sizeFactor: sizeFactor, compactMessagePreview: rgCompactMessagePreview, compactChatList: rgCompactChatList, hasAuthorLine: false) - floorToScreenPixels(4.0 * sizeFactor))
                         //
                         
-                        let itemTagListFrame = CGRect(origin: CGPoint(x: contentRect.minX, y: max(contentRect.minY + measureLayout.size.height * 2.0 + floorToScreenPixels(2.0 * sizeFactor) + rgCompactMessagePreviewTagListOffset, textNodeFrame.maxY + floorToScreenPixels(2.0 * sizeFactor))), size: CGSize(width: contentRect.width, height: floorToScreenPixels(20.0 * sizeFactor))) // MARK: Regram
+                        // MARK: Regram — in fixed three-line rows tags sit below
+                        // the reserved preview block, not below short text.
+                        let rgFixedPreviewBlockHeight = rgFixedThreeLineRow ? RGCompactMessagePreviewLayout.fixedPreviewBlockHeight(bodyLineHeight: textFont.lineHeight, compactChatList: rgCompactChatList) : nil
+                        let rgTagListReservedY = rgFixedPreviewBlockHeight.map { contentRect.minY + titleLayout.size.height - 2.0 + $0 + floorToScreenPixels(2.0 * sizeFactor) } ?? 0.0
+                        let itemTagListFrame = CGRect(origin: CGPoint(x: contentRect.minX, y: max(contentRect.minY + measureLayout.size.height * 2.0 + floorToScreenPixels(2.0 * sizeFactor) + rgCompactMessagePreviewTagListOffset, rgTagListReservedY, textNodeFrame.maxY + floorToScreenPixels(2.0 * sizeFactor))), size: CGSize(width: contentRect.width, height: floorToScreenPixels(20.0 * sizeFactor))) // MARK: Regram
                         
                         var itemTagListTransition = transition
                         let itemTagList: ComponentView<Empty>
