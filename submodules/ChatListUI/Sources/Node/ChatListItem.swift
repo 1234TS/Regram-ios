@@ -4627,6 +4627,10 @@ public class ChatListItemNode: ItemListRevealOptionsItemNode {
             // author/topic/tag rows; two-line mode reserves a fixed
             // three-line row height even for short previews.
             itemHeight = max(itemHeight, RGCompactMessagePreviewLayout.minimumRowHeight(titleHeight: titleLayout.size.height, authorHeight: authorLayout.height, bodyHeight: textLayout.size.height, bodyLineHeight: textFont.lineHeight, sizeFactor: item.presentationData.fontSize.itemListBaseFontSize / 17.0, compactMessagePreview: rgCompactMessagePreview, compactChatList: rgCompactChatList, hasTags: !itemTags.isEmpty, fixedThreeLineRow: rgFixedThreeLineRow))
+            // MARK: Regram — match the reference three-line row height.
+            if rgFixedThreeLineRow && RGCompactMessagePreviewLayout.fixedPreviewBlockHeight(bodyLineHeight: textFont.lineHeight, compactChatList: rgCompactChatList) != nil {
+                itemHeight -= 6.0
+            }
                         
             // A side-list row centers its title and preview between the paddings.
             let sideListContentOffset: CGFloat = (item.isSideListCompactPeerRow || (item.interaction.isSideListMode && item.interaction.isInlineMode)) ? 4.0 : 0.0
