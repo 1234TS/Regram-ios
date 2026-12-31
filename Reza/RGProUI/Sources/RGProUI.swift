@@ -67,7 +67,6 @@ private enum RGProDisclosureLink: String {
     case photoSettings
     case stickerSettings
     case recordingSettings
-    case appUpdate
     case localGifts
     case appSettings
     case inputSettings
@@ -215,7 +214,6 @@ private func RGProControllerEntries(presentationData: PresentationData, page: RG
     entries.append(.disclosure(id: id.count, section: .appearance, link: .profileSettings, text: RGSettingsPage.profiles.titleKey.i18n(lang)))
     entries.append(.disclosure(id: id.count, section: .antiFeatures, link: .storiesSettings, text: RGSettingsPage.stories.titleKey.i18n(lang)))
     entries.append(.disclosure(id: id.count, section: .antiFeatures, link: .privacySettings, text: RGSettingsPage.privacy.titleKey.i18n(lang)))
-    entries.append(.disclosure(id: id.count, section: .footer, link: .appUpdate, text: "AppUpdate.Title".i18n(lang)))
 
     entries.append(.disclosure(id: id.count, section: .input, link: .inputSettings, text: RGSettingsPage.input.titleKey.i18n(lang)))
     entries.append(.disclosure(id: id.count, section: .network, link: .networkPolicy, text: "NetworkPolicy.Title".i18n(lang)))
@@ -390,7 +388,6 @@ public func rgProController(context: AccountContext, initialSearchQuery: String?
             case .recordingSettings: pushControllerImpl?(rgSettingsController(context: context, page: .recording))
             case .linkPreviewSettings: pushControllerImpl?(rgLinkPreviewSettingsController(context: context))
             case .localGifts: pushControllerImpl?(rgLocalGiftsController(context: context))
-            case .appUpdate: pushControllerImpl?(rgAppUpdateController(context: context))
             case .appSettings: pushControllerImpl?(rgSettingsController(context: context, page: .app))
 
             case .antiFeatures:
@@ -487,7 +484,6 @@ public func rgProController(context: AccountContext, initialSearchQuery: String?
         case .backup: return RGSettingsIcons.backup
         case .inactiveChats: return RGSettingsIcons.inactiveChats
         case .localGifts: return RGSettingsIcons.localGifts
-        case .appUpdate: return RGSettingsIcons.update
         default: return nil
         }
     }, disclosureSubtitle: { link in

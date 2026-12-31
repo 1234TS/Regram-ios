@@ -1343,7 +1343,6 @@ swift_library(
         ":WidgetAssets",
     ],
     deps = [
-        "//Reza/RGUpdateActivity", # MARK: Regram
         "//Reza/RGAppGroupIdentifier:RGAppGroupIdentifier",
         "//submodules/BuildConfig:BuildConfig",
         "//submodules/WidgetItems:WidgetItems_iOS14",
