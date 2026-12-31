@@ -27,7 +27,7 @@ enum RGCompactMessagePreviewLayout {
         }
         let twoBodyLinesHeight = bodyLineHeight * 2.0 + 4.0
         let authorAndBodyLineHeight = (bodyLineHeight + 4.0 - 3.0) + (bodyLineHeight + 4.0)
-        return max(twoBodyLinesHeight, authorAndBodyLineHeight)
+        return max(twoBodyLinesHeight, authorAndBodyLineHeight) - 6.0
     }
 
     static func minimumRowHeight(titleHeight: CGFloat, authorHeight: CGFloat, bodyHeight: CGFloat, bodyLineHeight: CGFloat, sizeFactor: CGFloat, compactMessagePreview: Bool, compactChatList: Bool, hasTags: Bool, fixedThreeLineRow: Bool = true) -> CGFloat {
