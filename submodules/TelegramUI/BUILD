@@ -12,7 +12,6 @@ rgdeps = [
     "//Reza/RGNotificationRecovery:RGNotificationRecovery", # MARK: Regram
     "//Reza/RGSettingsUI:RGSettingsUI",
     "//Reza/RGLinkMetadata:RGLinkMetadata",
-    "//Reza/RGAppUpdate:RGAppUpdate", # MARK: Regram
     "//Reza/RGConfig:RGConfig",
     "//Reza/RGAPIWebSettings:RGAPIWebSettings",
     "//Reza/RGAppGroupIdentifier:RGAppGroupIdentifier",
